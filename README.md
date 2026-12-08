@@ -79,15 +79,45 @@ Type-check + build:
 pnpm exec tsc --noEmit && pnpm build
 ```
 
-## Environment Variables
+## Project Objectives
 
-| Variable | Where | Description |
-|---|---|---|
-| `VITE_API_BASE_URL` | frontend `.env` | Base URL of the API (e.g. `http://localhost:5000/api`) |
-| `VITE_API_TIMEOUT_MS` | frontend `.env` | Optional request timeout (default 30000) |
-| `SUPABASE_CONNECTION_STRING` / `DATABASE_URL` | SCMS.API `.env` | PostgreSQL connection string (URI or key/value) |
-| `JWT__Key` / `JWT_KEY` | SCMS.API `.env` | JWT signing key |
-| `JWT__Issuer` / `JWT_ISSUER` | SCMS.API `.env` | JWT issuer/audience |
+**General:** SCMS is a web-based sales and customer management system for a single-branch Ethiopian retail shop. It digitizes product, stock, customer, sales, purchase, and payment operations currently tracked on paper, giving staff accurate real-time stock levels and reliable financial records in Ethiopian Birr (ETB).
+
+**Specific:**
+
+- Authenticate users and enforce role-based access for Administrator, Manager, Cashier, and Inventory Staff.
+- Manage products, categories, customers, and suppliers with validated, unique identifiers.
+- Process sales and payments end to end while decreasing stock accurately and transactionally.
+- Record purchases and receiving so stock increases and supplier/cost history is preserved.
+- Track all stock movements and prevent negative stock through transactional updates and constraints.
+- Generate sales, stock, and payment reports for decision-making and audit.
+
+## System Scope
+
+- **Architecture:** Layered full-stack web app (React frontend, ASP.NET Core Web API, PostgreSQL on Supabase), accessed via browser on desktop. Single branch only; no multi-branch or multi-tenant support in initial scope.
+- **Currency:** Ethiopian Birr (ETB) with decimal precision.
+- **Payment methods (recorded):** Cash, Bank Transfer, Telebirr, Chapa. Telebirr/Chapa are recorded manually in this scope; live gateway integration is not claimed unless implemented.
+- **In scope:** User authentication/authorization; employee account management; product & category management; customer & supplier management; sales/checkout (draft, line items, totals, payments, completion, cancellation with reversal); purchase orders & receiving; inventory (current stock, movements, adjustments, reversal, low-stock flags, reconciliation); payments with status/reference; reporting (daily sales, stock levels, payment summary, dashboard); audit logging; customer relationship features (feedback, follow-ups, loyalty discounts, activity).
+- **Out of scope:** Multi-branch/multi-tenant; multi-currency; offline mode; native mobile apps; external payment gateway API integration; advanced accounting/tax/VAT engine and general ledger; custom permission groups (single role per user).
+
+## Assumptions & Constraints
+
+- Single branch, single currency (ETB), English UI.
+- One role per user.
+- Telebirr/Chapa recorded manually first; API integration is future work.
+- No offline mode and no native mobile app in initial scope.
+- Tax/VAT handling not specified; assumed out of scope.
+- Database: Supabase PostgreSQL (instructor-approved).
+- Secrets provided via configuration/user-secrets; never committed.
+
+## User Classes
+
+| Role | Responsibilities |
+|---|---|
+| Administrator | Creates/manages employee accounts and roles; full access to all data and reports |
+| Manager | Oversees sales, inventory, purchases, and reports; cannot manage user accounts |
+| Cashier | Processes sales, payments, and receipts at checkout; limited product/customer view |
+| Inventory Staff | Manages products, categories, stock adjustments, purchases, and receiving |
 
 ## Roles & Access
 
@@ -97,6 +127,10 @@ pnpm exec tsc --noEmit && pnpm build
 | Manager | Sales, products, customers, reports, inventory oversight |
 | Cashier | POS / sales entry |
 | Inventory Staff | Products, inventory, stock movements |
+
+## Requirements Traceability
+
+The project is specified through 31 user stories (US-01 … US-31) with acceptance criteria and priorities (High/Medium/Low). Appendix A of the Mini SRS tracks implementation status per story; the majority are **Implemented**, with a few marked **Partial** (e.g., US-05/06/07/10/13/14/30) where an aspect such as phone uniqueness, stock availability check at add time, quantity update, or role restriction is still being hardened. Requirements are retained even where implementation is partial.
 
 ## License
 
