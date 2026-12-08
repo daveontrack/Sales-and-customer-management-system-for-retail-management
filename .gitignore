@@ -1,0 +1,30 @@
+# Build artifacts
+obj/
+bin/
+dist/
+build/
+.cache/
+node_modules/
+.vite/
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+
+# Environment
+.env
+.env*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+
+# Tooling state
+/.figma/design-context/
+/.plugins/
+/.opencode-skills/
+.claude-replay.*
+.tmp-*
